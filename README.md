@@ -48,33 +48,12 @@ Full numbers, logs and figures: [`results/`](results/).
 
 ---
 
-## 1. What the paper does
 
-1. Train StyleGAN on unlabelled skin-lesion images.
-2. Add 20 000 generated images to the unlabelled pool.
-3. Pretrain a ResNet-18 with SimCLR or BYOL on that pool.
-4. Freeze the encoder, attach one fully connected layer, classify.
 
-Reported gains: +11.17 % on BCN20000, +3.07 % on HAM10000.
 
-## 2. Why it does not port cleanly to segmentation
+## 1. What this project adds
 
-**The generated data carries no labels.** Synthetic samples can only ever
-improve the encoder. A segmentation decoder still sees the same handful of real
-masks.
-
-**Instance-level SSL is trained to discard exactly what segmentation needs.**
-SimCLR and BYOL pull together two crops of the same image, which teaches the
-encoder to be *invariant* to spatial layout. A segmentation head needs features
-that vary with position. Pretraining objective and downstream task pull in
-opposite directions.
-
-**Blind sampling is riskier here.** A malformed synthetic image is merely noise
-in an unlabelled pool; a malformed synthetic *mask* would be wrong supervision.
-
-## 3. What this project adds
-
-### 3.1 Joint image–mask synthesis
+### 1.1 Joint image–mask synthesis
 
 The GAN is trained on 4-channel tensors — RGB plus the mask — so it learns
 p(image, mask) rather than p(image). Every draw arrives with a pseudo-mask that
@@ -84,7 +63,7 @@ outline agree.
 
 `gdcl/models/stylegan.py`, `gdcl/data/datasets.py::GANImageDataset`
 
-### 3.2 Style-layer-perturbed dense positives — the contribution
+### 1.2 Style-layer-perturbed dense positives — the contribution
 
 In StyleGAN's W+ space, coarse style vectors drive the low-resolution blocks
 (pose, shape, layout) and fine vectors drive the high-resolution blocks (colour
@@ -126,7 +105,7 @@ Three details make the loss behave:
 
 `gdcl/losses.py`, `gdcl/engine/pretrain.py`
 
-### 3.3 Curated synthesis
+### 1.3 Curated synthesis
 
 Each candidate must pass mask plausibility (area within the range spanned by the
 real masks; at most `max_components` connected components, each above a minimum
@@ -135,7 +114,7 @@ real masks rather than hand-set.
 
 `gdcl/engine/synthesize.py`
 
-### 3.4 Synthetic mask supervision
+### 1.4 Synthetic mask supervision
 
 Because the masks are generated, `seg.synthetic_supervision` can mix synthetic
 (image, pseudo-mask) pairs directly into the labelled batches — an option the
@@ -143,7 +122,7 @@ original method has no way to offer.
 
 ---
 
-## 4. Pipeline
+## 2. Pipeline
 
 ```
                  real (image, mask)
@@ -172,7 +151,7 @@ original method has no way to offer.
 
 ---
 
-## 5. Layout
+## 3. Layout
 
 ```
 gdcl/
@@ -210,7 +189,7 @@ notebooks/GDCL_Colab.ipynb
 
 ---
 
-## 6. Running it
+## 4. Running it
 
 Expected data layout:
 
@@ -262,7 +241,7 @@ foreground mask.
 
 ---
 
-## 7. What gets reported
+## 5. What gets reported
 
 `run_ablation.py` mirrors the paper's table structure, with Dice and IoU in
 place of accuracy, as mean ± std over `seg.seeds`:
@@ -284,53 +263,9 @@ images*. Report it.
 
 ---
 
-## 8. Verification status
 
-`smoke_test.py` runs every stage on real data at toy scale — 29/29 checks pass
-on both datasets. Beyond shape and gradient plumbing it asserts the properties
-the method depends on:
 
-* sharing **all** style vectors with shared noise reproduces the view exactly
-  (`max|a−b| = 0`), which proves the fine-layer swap is the only source of
-  difference between the two views;
-* a fine-only swap perturbs appearance strictly less than resampling every
-  layer;
-* `resolve_style_split` never shares every layer (which would collapse the
-  dense loss to a no-op);
-* the dense loss is far lower on corresponding features than on random ones
-  (0.29 vs 4.11 at P=16);
-* boundary-biased sampling really concentrates on the mask edge;
-* curation rejects empty, saturated and speckled masks and keeps solid blobs;
-* the G-DCL encoder's weights differ from the SimCLR encoder's, i.e. the dense
-  term actually moves the trunk;
-* `SegMeter` returns exactly 1.0 on a perfect prediction and ~0 on its inverse;
-* `label_fraction` reduces the training set by the exact expected count;
-* the Dice term keeps a non-zero gradient with fp16 logits (the AMP path);
-* multi-class scoring is genuinely per class — a prediction that swaps ripe and
-  unripe scores 0.00, not 1.00;
-* the mask channel round-trips class indices exactly for 2 and K levels;
-* per-run loggers write to their own files.
-
-**This is plumbing verification, not an accuracy claim.** No number in this
-repo is a result yet — the smoke test trains for two epochs on two dozen
-images. The tables have to be produced on a GPU.
-
-An adversarial review pass over the whole codebase found and fixed six real
-bugs, four of which were silent rather than crashing. They are recorded here
-because each is a trap worth not falling back into:
-
-| bug | how it failed silently |
-|---|---|
-| `soft_dice_loss` under AMP | fp16 `sigmoid` output summed over 8×256×256 elements overflows fp16's 65504 ceiling → denominator `inf` → the Dice term returned a constant 1.0 with **zero gradient**. Every GPU run would have trained on BCE alone. Fixed by forcing fp32 inside the loss. |
-| multi-class `SegMeter` | collapsed every class to foreground before scoring, so a model that swapped ripe and unripe scored a perfect 1.0. Now scored per class, with the binarised number kept separately as `dice_fg`. |
-| shipped `style_split: 4` | overrode `style_split_res`, sharing styles only up to 8×8 and resampling every block from 16×16 up — the two views no longer shared a layout, quietly turning the method into its own negative control. Configs now ship `style_split: null`. |
-| binarised GAN mask channel | with `num_classes: 3` the synthetic supervision labelled every generated berry "ripe". The channel now encodes class indices as evenly spaced levels. |
-| `get_logger` cached by name | every arm and seed after the first got no `train.log`, and its lines landed in the first run's file. Now keyed by name **and** destination. |
-| `drop_last=True` in pretraining | a pool smaller than one batch yielded zero batches: the epoch loop never ran and a randomly initialised encoder was saved with all-zero losses and no error. Now adaptive, with a hard failure and a low-batch-count warning. |
-
----
-
-## 9. Compute, and what to expect
+## 6. Compute, and what to expect
 
 Per dataset, roughly:
 
@@ -350,92 +285,6 @@ The full grid is 10 arms. On anything under ~8 GB, run the four-arm subset in
 the 4 GB section instead — roughly a third of the cost, and it still contains
 the baseline, the paper's method, ours, and the control.
 
-### Running on a 4 GB card
-
-4 GB works, but not with the default configs. Parameters are not the problem
-(85–310 MB depending on width); the peak is activation memory, and the sharpest
-spike is the **R1 gradient penalty**, which needs a double backward through the
-discriminator. Start here:
-
-```bash
-# 1. measure what actually fits, on your card, with real training steps
-python tools/fit_gpu.py --config configs/polyp.yaml --out configs/polyp_mine.yaml
-
-# 2. run the pipeline against the config it wrote
-python -m gdcl.engine.train_gan --config configs/polyp_mine.yaml
-```
-
-`tools/fit_gpu.py` walks a ladder of settings per stage, runs a genuine
-train step at each (D step, R1 double-backward, G step for the GAN; both global
-and dense branches for SSL; an AMP step for the U-Net), records
-`max_memory_allocated`, and writes the largest configuration that fits inside
-85 % of *free* VRAM. Use `--headroom 0.7` if you OOM part-way through a long
-run — fragmentation grows over time. `--self-test` exercises the probe itself
-on CPU.
-
-`configs/polyp_4gb.yaml` and `configs/strawberry_4gb.yaml` are hand-tuned
-starting points if you would rather skip the probe:
-
-| | default | 4 GB |
-|---|---|---|
-| `gan.channel_max` | 256 | 128 |
-| `gan.channel_base` | 16384 | 8192 |
-| `gan.batch_size` | 16 | 8 |
-| `gan.total_kimg` | 800 | 400 |
-| `ssl.batch_size` | 128 | 64 |
-| `ssl.epochs` | 200 | 120 |
-| `seg.batch_size` | 8 | 4 |
-| `seg.seeds` | 5 seeds | 3 seeds |
-
-GAN resolution deliberately stays at 128. Dropping to 64 would leave the style
-split only one fine block to resample, which weakens the appearance variation
-the dense loss depends on — that is the one parameter not worth trading away.
-
-Three practical notes:
-
-* **Free VRAM, not total.** A Windows desktop with a browser open can hold
-  0.5–1 GB before Python starts, so a "4 GB" card often offers ~3 GB. Close
-  what you can, or run under WSL2 with the display on integrated graphics.
-  `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` also helps with
-  fragmentation on long runs.
-* **On native Windows set `num_workers: 0`.** Windows dataloader workers spawn
-  slowly and need a `__main__` guard; WSL2 handles the default fine.
-* **Consider running Stage 1 on Colab.** The GAN is by far the heaviest stage
-  and the only one that needs to run once. A free T4 has 16 GB, so it can train
-  the full-width 128 px generator in a few hours; copy `gan.pt` down and run
-  Stages 2–3 locally, where 4 GB is comfortable. `notebooks/GDCL_Colab.ipynb`
-  does exactly this.
-
-### Letting Claude watch the run
-
-Claude runs in a cloud container and reaches your machine only through a
-sandboxed VM with no GPU, so it cannot execute the training itself. It *can*
-read any file in a folder you have connected to the session. `tools/run_local.sh`
-(WSL/Linux) and `tools/run_local.ps1` (Windows) run the stages in order and
-mirror every log — plus the latest GAN previews — into `<connected folder>/runs_logs/`,
-so you launch the run and Claude diagnoses it:
-
-```bash
-bash tools/run_local.sh                  # WSL2
-powershell -ExecutionPolicy Bypass -File tools\run_local.ps1   # Windows
-```
-
-Each stage gets its own log with the command, full stderr (so tracebacks and
-OOM messages are captured, not just console output), and an exit code. Edit
-`CONFIG` / `SHARED` / `STAGES` at the top; set `STAGES="gan"` to run one stage
-at a time. `00_env.log` records `nvidia-smi` and the torch CUDA build, which is
-the first thing to check when something will not start.
-
-At 4 GB, run the reduced arm set rather than all ten — it still supports the
-claim, because it contains the baseline, the paper's method, ours, and the
-control that separates them:
-
-```bash
-python run_ablation.py --config configs/polyp_4gb.yaml \
-    --gan runs/gdcl-polyp-4gb/gan/gan.pt \
-    --bank runs/gdcl-polyp-4gb/synth/bank.npz \
-    --arms no-pretrain simclr+DA gdcl gdcl-style-split-0
-```
 
 ### Things worth knowing before you trust a number
 
@@ -458,8 +307,4 @@ python run_ablation.py --config configs/polyp_4gb.yaml \
   gives more appearance diversity but weaker correspondence. It is the natural
   ablation figure for a write-up.
 
-## 10. Provenance note
 
-The PDF is filed as `2021skinCHASE.pdf`, but it contains no CHASE_DB1
-experiments — it evaluates on BCN20000 and HAM10000 only. If a retinal-vessel
-comparison was expected, that is a different paper.
