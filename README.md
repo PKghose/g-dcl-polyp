@@ -14,6 +14,40 @@ Implemented and validated against two datasets:
 
 ---
 
+## 0. Results at a glance (run 1, CVC-ClinicDB)
+
+ResNet-18, **no ImageNet init** — the point is to isolate the self-supervised
+contribution, so absolute Dice is not comparable to published polyp numbers.
+3 seeds, mean ± sd.
+
+| arm | Dice | Δ vs no-pretrain | p |
+|---|---|---|---|
+| no-pretrain | 32.71 ± 2.12 | — | — |
+| simclr+DA (the paper's recipe) | **44.91 ± 3.15** | **+12.20** | **0.008** |
+| gdcl (this work) | 43.95 ± 4.90 | +11.24 | 0.042 |
+| gdcl-style-split-0 (control) | 39.39 ± 1.11 | +6.68 | 0.052 |
+
+**The paper's claim transfers to segmentation** (+12.2 Dice, d = 4.54).
+**The dense term does not beat it here** (−0.96 vs simclr+DA, p = 0.79).
+
+The diagnosis is measured, not guessed: the style bank records
+`mean_view_diff = 0.0617` for the method split against `0.2110` for the
+control — about 8 grey levels out of 255, so the two "different appearance"
+views are nearly identical and the dense positives are trivially matchable.
+The dense loss collapses to 0.31 against a chance level of 4.16 within 20
+epochs. That traces to a discriminator that memorised the 428 training frames
+within the first hour (`rt` pinned at +1.0 for 260 kimg), leaving a generator
+with no high-frequency texture for the fine style layers to resample.
+
+Two caveats stated plainly: **n = 3 is underpowered** (detectable gap ~9.4
+Dice, so −0.96 means "not measurable here", not "no effect"), and breaking
+correspondence deliberately (`style-split-0`) costs 5.5 Dice, so the dense term
+*is* shaping the encoder — it is starved of signal, not inert.
+
+Full numbers, logs and figures: [`results/`](results/).
+
+---
+
 ## 1. What the paper does
 
 1. Train StyleGAN on unlabelled skin-lesion images.
