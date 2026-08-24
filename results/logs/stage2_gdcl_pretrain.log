@@ -1,0 +1,22 @@
+[21:37:55] unlabelled pool: 428 real + 3500 synthetic = 3928 (30 batches/epoch)
+[21:37:55] style pairs: num_ws=17, coarse=[0,11) shared (<= 32px), fine=[11,17) resampled
+[21:37:55] method=gdcl epochs=120 batch=128 device=cuda
+[21:41:29] epoch    1/120 | loss 7.9902 | global 5.5043 | dense 1.4433 | region 2.0853 | lr 3.00e-04 | 3.6 min
+[22:44:20] epoch   20/120 | loss 4.9679 | global 4.1723 | dense 0.3874 | region 0.8165 | lr 2.80e-04 | 66.4 min
+[23:50:25] epoch   40/120 | loss 4.7250 | global 4.0006 | dense 0.3446 | region 0.7597 | lr 2.25e-04 | 132.5 min
+[12:24:24] unlabelled pool: 428 real + 3500 synthetic = 3928 (30 batches/epoch)
+[12:24:25] style pairs: num_ws=17, coarse=[0,11) shared (<= 32px), fine=[11,17) resampled
+[12:24:25]   building style bank: 4000 pairs, split=11 (one-off; reused by every later run with this split)
+[12:25:14]   style bank 1600/4000 (0.8 min)
+[12:25:55]   style bank 3200/4000 (1.5 min)
+[12:26:15]   style bank 4000/4000 (1.8 min)
+[12:26:16]   style bank ready: 4000 pairs @ 128px, view diff 0.0617, mask fg 0.0575, 1.8 min -> runs\gdcl-polyp-4gb-fitted\gan\style_bank\split11_n4000_psi0.8
+[12:26:16] method=gdcl epochs=120 batch=128 device=cuda
+[12:26:45] epoch    1/120 | loss 7.9866 | global 5.4945 | dense 1.4438 | region 2.0967 | lr 3.00e-04 | 0.5 min
+[12:35:55] epoch   20/120 | loss 4.9677 | global 4.1736 | dense 0.3869 | region 0.8143 | lr 2.80e-04 | 9.6 min
+[12:45:26] epoch   40/120 | loss 4.7332 | global 4.0103 | dense 0.3418 | region 0.7621 | lr 2.25e-04 | 19.2 min
+[12:54:46] epoch   60/120 | loss 4.6344 | global 3.9496 | dense 0.3256 | region 0.7182 | lr 1.50e-04 | 28.5 min
+[13:04:14] epoch   80/120 | loss 4.5774 | global 3.9120 | dense 0.3153 | region 0.7001 | lr 7.50e-05 | 38.0 min
+[13:14:10] epoch  100/120 | loss 4.5299 | global 3.8755 | dense 0.3109 | region 0.6869 | lr 2.01e-05 | 47.9 min
+[13:28:40] epoch  120/120 | loss 4.5157 | global 3.8573 | dense 0.3102 | region 0.6963 | lr 0.00e+00 | 62.4 min
+[13:28:40] done in 62.4 min -> runs\gdcl-polyp-4gb-fitted\gdcl\ssl_gdcl\encoder.pt

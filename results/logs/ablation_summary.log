@@ -1,0 +1,32 @@
+[19:24:50] === arm no-pretrain (tables I, II, III) ===
+[19:04:18] === arm no-pretrain (tables I, II, III) ===
+[19:22:39]   seed 0: dice 0.3027 iou 0.2118
+[19:42:25]   seed 1: dice 0.3394 iou 0.2372
+[20:02:34]   seed 2: dice 0.3393 iou 0.2353
+[20:02:34]   --> dice 32.71 +/- 1.73 | iou 22.81 +/- 1.15
+[20:02:34] === arm simclr+DA (tables II, III) ===
+[21:05:30]   seed 0: dice 0.4722 iou 0.3656
+[21:23:42]   seed 1: dice 0.4132 iou 0.3264
+[21:37:53]   seed 2: dice 0.4619 iou 0.3635
+[21:37:53]   --> dice 44.91 +/- 2.57 | iou 35.18 +/- 1.80
+[21:37:53] === arm gdcl (tables III, III-abl) ===
+[12:24:23] === arm gdcl (tables III, III-abl) ===
+[13:46:29]   seed 0: dice 0.4094 iou 0.3034
+[14:00:42]   seed 1: dice 0.4131 iou 0.3002
+[14:12:29]   seed 2: dice 0.4961 iou 0.3823
+[14:12:29]   --> dice 43.95 +/- 4.00 | iou 32.86 +/- 3.79
+[14:12:29] === arm gdcl-style-split-0 (table III-abl) ===
+[15:08:01]   seed 0: dice 0.4064 iou 0.3091
+[15:19:53]   seed 1: dice 0.3854 iou 0.3027
+[15:30:31]   seed 2: dice 0.3899 iou 0.2887
+[15:30:31]   --> dice 39.39 +/- 0.90 | iou 30.02 +/- 0.85
+[15:30:31] 
+[15:30:31] --- Table III (test split, mean +/- std over seeds) ---
+[15:30:31] arm                                    Dice                IoU
+[15:30:31] gdcl                         43.95 +/- 4.00     32.86 +/- 3.79
+[15:30:31] 
+[15:30:31] --- Table III-abl (test split, mean +/- std over seeds) ---
+[15:30:31] arm                                    Dice                IoU
+[15:30:31] gdcl                         43.95 +/- 4.00     32.86 +/- 3.79
+[15:30:31] gdcl-style-split-0           39.39 +/- 0.90     30.02 +/- 0.85
+[15:30:31] wrote runs\gdcl-polyp-4gb-fitted\ablation_part2.json

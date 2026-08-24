@@ -1,0 +1,23 @@
+# environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# datasets (not redistributable)
+data/
+data_polyp
+data_straw
+
+# run outputs: checkpoints and banks are hundreds of MB
+runs/
+*.pt
+*.npy
+*.npz
+
+# but keep the curated results that back the paper
+!results/**
+
+# os
+.DS_Store
+Thumbs.db

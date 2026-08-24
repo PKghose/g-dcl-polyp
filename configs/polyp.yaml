@@ -1,0 +1,100 @@
+run_name: gdcl-polyp
+out_dir: runs
+device: cuda
+
+data:
+  name: polyp
+  root: data/polyp            # contains train/valid/test with Original/ and GT/
+  image_size: 256             # segmentation resolution
+  ssl_size: 96                # paper: SimCLR views are 96x96
+  gan_size: 128               # GAN synthesis resolution
+  num_classes: 1              # binary lesion mask
+  image_dirname: Original
+  mask_dirname: GT
+  class_names: [polyp]
+  mask_threshold: 127         # GT pngs are near-binary with AA fringes
+  label_fraction: 1.0
+  label_seed: 0
+
+gan:
+  arch: stylegan2
+  z_dim: 512
+  w_dim: 512
+  mapping_layers: 8
+  channel_base: 16384
+  channel_max: 256
+  joint_mask: true            # 4 channels: RGB + mask
+  batch_size: 16
+  lr: 0.002
+  beta1: 0.0
+  beta2: 0.99
+  total_kimg: 800             # ~1.9k epochs over 428 images
+  r1_gamma: 1.0
+  ema_kimg: 10.0
+  style_mixing_prob: 0.9
+  ada: true                   # essential at this dataset size
+  ada_target: 0.6
+  ada_interval: 4
+  ada_kimg: 100.0
+  log_every_kimg: 20
+  snapshot_kimg: 100
+
+synth:
+  num_samples: 5000
+  truncation_psi: 0.8
+  batch_size: 32
+  curate: true
+  min_area: null              # inferred from the real masks
+  max_area: null
+  max_components: 2
+  min_component_area: 0.002
+  d_score_keep: 0.7
+  mask_threshold: 0.0
+
+ssl:
+  method: gdcl                # none | simclr | byol | gdcl
+  backbone: resnet18
+  epochs: 200
+  batch_size: 128
+  lr: 0.0003
+  weight_decay: 1.0e-6
+  proj_dim: 128
+  proj_hidden: 512
+  temperature: 0.5
+  byol_tau: 0.996
+  use_synthetic: true
+  dense_weight: 1.0
+  global_weight: 1.0
+  dense_temperature: 0.2
+  dense_points: 64
+  dense_dim: 64
+  dense_feature_stride: 8
+  boundary_negative_ratio: 0.5
+  dense_exclude_radius: 1.5
+  # layers acting below style_split_res are shared between the two views
+  # (pose/shape/layout); layers at or above it are resampled
+  # (colour, micro-texture).  style_split overrides this with a raw w+
+  # index -- leave it null unless you are sweeping it deliberately.
+  style_split_res: 64
+  style_split: null
+  style_pair_prob: 1.0
+  # precomputed style-pair bank; 0 generates on the fly (~8x slower)
+  style_bank_size: 4000
+  num_workers: 4
+  log_every: 20
+
+seg:
+  decoder_channels: [256, 128, 64, 32, 16]
+  epochs: 100
+  batch_size: 8
+  lr: 0.0001
+  encoder_lr_mult: 0.1
+  weight_decay: 0.0001
+  freeze_encoder: false
+  bce_weight: 0.5
+  dice_weight: 0.5
+  synthetic_supervision: 0.0
+  amp: true
+  num_workers: 4
+  early_stop_patience: 25
+  seeds: [0, 1, 2, 3, 4]

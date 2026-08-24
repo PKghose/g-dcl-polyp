@@ -1,0 +1,123 @@
+﻿### 05_ablation started 2026-08-23T12:24:19.1739744-05:00
+### command: python run_ablation.py --config configs\polyp_4gb_fitted.yaml --gan runs\gdcl-polyp-4gb-fitted\gan\gan.pt --bank runs\gdcl-polyp-4gb-fitted\synth\bank.npz --arms gdcl gdcl-style-split-0 --out runs\gdcl-polyp-4gb-fitted\ablation_part2.json
+[12:24:23] === arm gdcl (tables III, III-abl) ===
+[12:24:24] unlabelled pool: 428 real + 3500 synthetic = 3928 (30 batches/epoch)
+C:\Users\partho.ghose\Desktop\Cloude\gan-ssl-medseg\.venv\lib\site-packages\torch\nn\modules\module.py:1326: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+[12:24:25] style pairs: num_ws=17, coarse=[0,11) shared (<= 32px), fine=[11,17) resampled
+[12:24:25]   building style bank: 4000 pairs, split=11 (one-off; reused by every later run with this split)
+[12:25:14]   style bank 1600/4000 (0.8 min)
+[12:25:55]   style bank 3200/4000 (1.5 min)
+[12:26:15]   style bank 4000/4000 (1.8 min)
+[12:26:16]   style bank ready: 4000 pairs @ 128px, view diff 0.0617, mask fg 0.0575, 1.8 min -> runs\gdcl-polyp-4gb-fitted\gan\style_bank\split11_n4000_psi0.8
+[12:26:16] method=gdcl epochs=120 batch=128 device=cuda
+[12:26:45] epoch    1/120 | loss 7.9866 | global 5.4945 | dense 1.4438 | region 2.0967 | lr 3.00e-04 | 0.5 min
+[12:35:55] epoch   20/120 | loss 4.9677 | global 4.1736 | dense 0.3869 | region 0.8143 | lr 2.80e-04 | 9.6 min
+[12:45:26] epoch   40/120 | loss 4.7332 | global 4.0103 | dense 0.3418 | region 0.7621 | lr 2.25e-04 | 19.2 min
+[12:54:46] epoch   60/120 | loss 4.6344 | global 3.9496 | dense 0.3256 | region 0.7182 | lr 1.50e-04 | 28.5 min
+[13:04:14] epoch   80/120 | loss 4.5774 | global 3.9120 | dense 0.3153 | region 0.7001 | lr 7.50e-05 | 38.0 min
+[13:14:10] epoch  100/120 | loss 4.5299 | global 3.8755 | dense 0.3109 | region 0.6869 | lr 2.01e-05 | 47.9 min
+[13:28:40] epoch  120/120 | loss 4.5157 | global 3.8573 | dense 0.3102 | region 0.6963 | lr 0.00e+00 | 62.4 min
+[13:28:40] done in 62.4 min -> runs\gdcl-polyp-4gb-fitted\gdcl\ssl_gdcl\encoder.pt
+[13:28:41] encoder: pretrained (ssl_gdcl) | labelled train images: 428 (fraction 1.0) | frozen=False | synth_sup=0.0 | seed=0
+[13:29:11] epoch    1/100 | loss 0.7628 | val dice 0.2904 | val iou 0.1834 | best 0.2904 @1 | 0.5 min
+[13:32:25] epoch   10/100 | loss 0.4788 | val dice 0.5852 | val iou 0.4559 | best 0.6034 @8 | 3.7 min
+[13:34:57] epoch   20/100 | loss 0.3177 | val dice 0.5761 | val iou 0.4696 | best 0.6251 @19 | 6.3 min
+[13:36:44] epoch   30/100 | loss 0.2254 | val dice 0.6431 | val iou 0.5297 | best 0.6431 @30 | 8.0 min
+[13:38:29] epoch   40/100 | loss 0.1779 | val dice 0.6477 | val iou 0.5389 | best 0.6625 @36 | 9.8 min
+[13:40:15] epoch   50/100 | loss 0.1477 | val dice 0.6471 | val iou 0.5458 | best 0.6625 @36 | 11.6 min
+[13:42:00] epoch   60/100 | loss 0.1405 | val dice 0.6792 | val iou 0.5786 | best 0.6792 @60 | 13.3 min
+[13:43:48] epoch   70/100 | loss 0.1158 | val dice 0.6252 | val iou 0.5287 | best 0.6792 @60 | 15.1 min
+[13:45:34] epoch   80/100 | loss 0.1077 | val dice 0.6759 | val iou 0.5724 | best 0.6792 @60 | 16.9 min
+[13:46:27] early stop at epoch 85 (no val gain for 25 epochs)
+[13:46:29] TEST | dice 0.4094 | iou 0.3034 | dice_fg 0.4094 | iou_fg 0.3034 | dice_dataset 0.4852 | iou_dataset 0.3203 | precision 0.4142 | recall 0.5856 | pixel_acc 0.9413
+[13:46:29]   seed 0: dice 0.4094 iou 0.3034
+[13:46:29] encoder: pretrained (ssl_gdcl) | labelled train images: 428 (fraction 1.0) | frozen=False | synth_sup=0.0 | seed=1
+[13:46:40] epoch    1/100 | loss 0.7567 | val dice 0.2932 | val iou 0.1867 | best 0.2932 @1 | 0.2 min
+[13:48:16] epoch   10/100 | loss 0.4673 | val dice 0.5623 | val iou 0.4483 | best 0.5745 @9 | 1.8 min
+[13:50:03] epoch   20/100 | loss 0.3252 | val dice 0.6133 | val iou 0.4950 | best 0.6133 @20 | 3.6 min
+[13:51:50] epoch   30/100 | loss 0.2443 | val dice 0.6135 | val iou 0.5105 | best 0.6511 @24 | 5.4 min
+[13:53:36] epoch   40/100 | loss 0.1961 | val dice 0.6460 | val iou 0.5414 | best 0.6781 @39 | 7.1 min
+[13:55:23] epoch   50/100 | loss 0.1610 | val dice 0.6798 | val iou 0.5783 | best 0.6798 @50 | 8.9 min
+[13:57:10] epoch   60/100 | loss 0.1517 | val dice 0.6585 | val iou 0.5541 | best 0.6956 @55 | 10.7 min
+[13:58:56] epoch   70/100 | loss 0.1332 | val dice 0.6582 | val iou 0.5560 | best 0.6956 @55 | 12.4 min
+[14:00:41] epoch   80/100 | loss 0.1170 | val dice 0.6864 | val iou 0.5815 | best 0.6956 @55 | 14.2 min
+[14:00:41] early stop at epoch 80 (no val gain for 25 epochs)
+[14:00:42] TEST | dice 0.4131 | iou 0.3002 | dice_fg 0.4131 | iou_fg 0.3002 | dice_dataset 0.4508 | iou_dataset 0.2910 | precision 0.3515 | recall 0.6280 | pixel_acc 0.9277
+[14:00:42]   seed 1: dice 0.4131 iou 0.3002
+[14:00:42] encoder: pretrained (ssl_gdcl) | labelled train images: 428 (fraction 1.0) | frozen=False | synth_sup=0.0 | seed=2
+[14:00:52] epoch    1/100 | loss 0.7210 | val dice 0.3412 | val iou 0.2246 | best 0.3412 @1 | 0.2 min
+[14:02:28] epoch   10/100 | loss 0.4462 | val dice 0.5763 | val iou 0.4495 | best 0.5908 @8 | 1.8 min
+[14:04:14] epoch   20/100 | loss 0.2965 | val dice 0.6214 | val iou 0.5037 | best 0.6297 @19 | 3.5 min
+[14:06:00] epoch   30/100 | loss 0.2299 | val dice 0.5701 | val iou 0.4825 | best 0.6360 @27 | 5.3 min
+[14:07:46] epoch   40/100 | loss 0.1818 | val dice 0.5544 | val iou 0.4673 | best 0.6588 @31 | 7.1 min
+[14:09:31] epoch   50/100 | loss 0.1590 | val dice 0.6379 | val iou 0.5346 | best 0.6632 @42 | 8.8 min
+[14:11:15] epoch   60/100 | loss 0.1278 | val dice 0.6377 | val iou 0.5350 | best 0.6632 @42 | 10.6 min
+[14:12:28] early stop at epoch 67 (no val gain for 25 epochs)
+[14:12:29] TEST | dice 0.4961 | iou 0.3823 | dice_fg 0.4961 | iou_fg 0.3823 | dice_dataset 0.5463 | iou_dataset 0.3758 | precision 0.4770 | recall 0.6393 | pixel_acc 0.9498
+[14:12:29]   seed 2: dice 0.4961 iou 0.3823
+[14:12:29]   --> dice 43.95 +/- 4.00 | iou 32.86 +/- 3.79
+[14:12:29] === arm gdcl-style-split-0 (table III-abl) ===
+[14:12:30] unlabelled pool: 428 real + 3500 synthetic = 3928 (30 batches/epoch)
+[14:12:30] style pairs: num_ws=17, coarse=[0,0) shared (<= 0px), fine=[0,17) resampled
+[14:12:30]   building style bank: 4000 pairs, split=0 (one-off; reused by every later run with this split)
+[14:13:14]   style bank 1600/4000 (0.7 min)
+[14:13:56]   style bank 3200/4000 (1.4 min)
+[14:14:17]   style bank 4000/4000 (1.8 min)
+[14:14:17]   style bank ready: 4000 pairs @ 128px, view diff 0.2110, mask fg 0.0575, 1.8 min -> runs\gdcl-polyp-4gb-fitted\gan\style_bank\split0_n4000_psi0.8
+[14:14:17] method=gdcl epochs=120 batch=128 device=cuda
+[14:14:37] epoch    1/120 | loss 8.9108 | global 5.5297 | dense 1.9553 | region 2.8517 | lr 3.00e-04 | 0.3 min
+[14:20:55] epoch   20/120 | loss 5.2384 | global 4.4128 | dense 0.3369 | region 0.9774 | lr 2.80e-04 | 6.6 min
+[14:27:34] epoch   40/120 | loss 4.8837 | global 4.1218 | dense 0.3166 | region 0.8907 | lr 2.25e-04 | 13.3 min
+[14:34:09] epoch   60/120 | loss 4.7527 | global 4.0327 | dense 0.3094 | region 0.8213 | lr 1.50e-04 | 19.9 min
+[14:40:44] epoch   80/120 | loss 4.6754 | global 3.9704 | dense 0.3071 | region 0.7955 | lr 7.50e-05 | 26.4 min
+[14:47:14] epoch  100/120 | loss 4.6207 | global 3.9235 | dense 0.3061 | region 0.7821 | lr 2.01e-05 | 32.9 min
+[14:53:45] epoch  120/120 | loss 4.6064 | global 3.9044 | dense 0.3065 | region 0.7909 | lr 0.00e+00 | 39.5 min
+[14:53:45] done in 39.5 min -> runs\gdcl-polyp-4gb-fitted\gdcl-style-split-0\ssl_gdcl\encoder.pt
+[14:53:45] encoder: pretrained (ssl_gdcl) | labelled train images: 428 (fraction 1.0) | frozen=False | synth_sup=0.0 | seed=0
+[14:53:56] epoch    1/100 | loss 0.7557 | val dice 0.3072 | val iou 0.1973 | best 0.3072 @1 | 0.2 min
+[14:55:30] epoch   10/100 | loss 0.4892 | val dice 0.5970 | val iou 0.4697 | best 0.5970 @10 | 1.7 min
+[14:57:14] epoch   20/100 | loss 0.3381 | val dice 0.6226 | val iou 0.5005 | best 0.6291 @19 | 3.5 min
+[14:58:58] epoch   30/100 | loss 0.2430 | val dice 0.6059 | val iou 0.4904 | best 0.6291 @19 | 5.2 min
+[15:00:42] epoch   40/100 | loss 0.2015 | val dice 0.6434 | val iou 0.5239 | best 0.6434 @40 | 6.9 min
+[15:02:26] epoch   50/100 | loss 0.1700 | val dice 0.6274 | val iou 0.5156 | best 0.6514 @45 | 8.7 min
+[15:04:10] epoch   60/100 | loss 0.1560 | val dice 0.6278 | val iou 0.5193 | best 0.6618 @57 | 10.4 min
+[15:05:54] epoch   70/100 | loss 0.1282 | val dice 0.5848 | val iou 0.4778 | best 0.6618 @57 | 12.2 min
+[15:07:39] epoch   80/100 | loss 0.1280 | val dice 0.6339 | val iou 0.5205 | best 0.6618 @57 | 13.9 min
+[15:08:00] early stop at epoch 82 (no val gain for 25 epochs)
+[15:08:01] TEST | dice 0.4064 | iou 0.3091 | dice_fg 0.4064 | iou_fg 0.3091 | dice_dataset 0.4785 | iou_dataset 0.3145 | precision 0.4134 | recall 0.5679 | pixel_acc 0.9415
+[15:08:01]   seed 0: dice 0.4064 iou 0.3091
+[15:08:01] encoder: pretrained (ssl_gdcl) | labelled train images: 428 (fraction 1.0) | frozen=False | synth_sup=0.0 | seed=1
+[15:08:11] epoch    1/100 | loss 0.7538 | val dice 0.2800 | val iou 0.1760 | best 0.2800 @1 | 0.2 min
+[15:09:45] epoch   10/100 | loss 0.4478 | val dice 0.5308 | val iou 0.4238 | best 0.5800 @8 | 1.7 min
+[15:11:29] epoch   20/100 | loss 0.3101 | val dice 0.5674 | val iou 0.4520 | best 0.6173 @19 | 3.5 min
+[15:13:13] epoch   30/100 | loss 0.2457 | val dice 0.5874 | val iou 0.4797 | best 0.6175 @28 | 5.2 min
+[15:15:01] epoch   40/100 | loss 0.1990 | val dice 0.5802 | val iou 0.4743 | best 0.6175 @28 | 7.0 min
+[15:16:45] epoch   50/100 | loss 0.1707 | val dice 0.6060 | val iou 0.4953 | best 0.6289 @43 | 8.7 min
+[15:18:29] epoch   60/100 | loss 0.1611 | val dice 0.5716 | val iou 0.4665 | best 0.6289 @43 | 10.5 min
+[15:19:52] early stop at epoch 68 (no val gain for 25 epochs)
+[15:19:53] TEST | dice 0.3854 | iou 0.3027 | dice_fg 0.3854 | iou_fg 0.3027 | dice_dataset 0.4724 | iou_dataset 0.3092 | precision 0.4302 | recall 0.5237 | pixel_acc 0.9447
+[15:19:53]   seed 1: dice 0.3854 iou 0.3027
+[15:19:53] encoder: pretrained (ssl_gdcl) | labelled train images: 428 (fraction 1.0) | frozen=False | synth_sup=0.0 | seed=2
+[15:20:03] epoch    1/100 | loss 0.7170 | val dice 0.3103 | val iou 0.1978 | best 0.3103 @1 | 0.2 min
+[15:21:37] epoch   10/100 | loss 0.4538 | val dice 0.5246 | val iou 0.4006 | best 0.5432 @9 | 1.7 min
+[15:23:22] epoch   20/100 | loss 0.3198 | val dice 0.5279 | val iou 0.4163 | best 0.5977 @13 | 3.5 min
+[15:25:06] epoch   30/100 | loss 0.2476 | val dice 0.5619 | val iou 0.4539 | best 0.6162 @27 | 5.2 min
+[15:26:51] epoch   40/100 | loss 0.1983 | val dice 0.5338 | val iou 0.4343 | best 0.6422 @36 | 7.0 min
+[15:28:36] epoch   50/100 | loss 0.1826 | val dice 0.6112 | val iou 0.4908 | best 0.6422 @36 | 8.7 min
+[15:30:20] epoch   60/100 | loss 0.1479 | val dice 0.6188 | val iou 0.5079 | best 0.6422 @36 | 10.5 min
+[15:30:31] early stop at epoch 61 (no val gain for 25 epochs)
+[15:30:31] TEST | dice 0.3899 | iou 0.2887 | dice_fg 0.3899 | iou_fg 0.2887 | dice_dataset 0.3911 | iou_dataset 0.2431 | precision 0.2835 | recall 0.6302 | pixel_acc 0.9073
+[15:30:31]   seed 2: dice 0.3899 iou 0.2887
+[15:30:31]   --> dice 39.39 +/- 0.90 | iou 30.02 +/- 0.85
+[15:30:31] 
+[15:30:31] --- Table III (test split, mean +/- std over seeds) ---
+[15:30:31] arm                                    Dice                IoU
+[15:30:31] gdcl                         43.95 +/- 4.00     32.86 +/- 3.79
+[15:30:31] 
+[15:30:31] --- Table III-abl (test split, mean +/- std over seeds) ---
+[15:30:31] arm                                    Dice                IoU
+[15:30:31] gdcl                         43.95 +/- 4.00     32.86 +/- 3.79
+[15:30:31] gdcl-style-split-0           39.39 +/- 0.90     30.02 +/- 0.85
+[15:30:31] wrote runs\gdcl-polyp-4gb-fitted\ablation_part2.json
+### 05_ablation exited 0 at 2026-08-23T15:30:32.3113937-05:00

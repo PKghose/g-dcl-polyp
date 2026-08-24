@@ -1,0 +1,788 @@
+[
+  {
+    "arm": "no-pretrain",
+    "tables": [
+      "I",
+      "II",
+      "III"
+    ],
+    "stats": {
+      "dice": {
+        "mean": 0.32710455106055836,
+        "std": 0.01727925125111612,
+        "n": 3
+      },
+      "iou": {
+        "mean": 0.2280780168176749,
+        "std": 0.01152263555519075,
+        "n": 3
+      },
+      "precision": {
+        "mean": 0.3517093075214066,
+        "std": 0.010748651147961585,
+        "n": 3
+      },
+      "recall": {
+        "mean": 0.4260519114299817,
+        "std": 0.009508456584763429,
+        "n": 3
+      },
+      "dice_dataset": {
+        "mean": 0.3853201428593733,
+        "std": 0.010317572538386237,
+        "n": 3
+      },
+      "val_dice": {
+        "mean": 0.6315366744837109,
+        "std": 0.008115548556979347,
+        "n": 3
+      }
+    },
+    "runs": [
+      {
+        "dice": 0.3026681017335352,
+        "iou": 0.2118193603744203,
+        "dice_fg": 0.3026681017335352,
+        "iou_fg": 0.2118193603744203,
+        "dice_dataset": 0.37249839967937953,
+        "iou_dataset": 0.22887743987850923,
+        "precision": 0.33871194708973273,
+        "recall": 0.4137720870148078,
+        "pixel_acc": 0.9341374058877269,
+        "n": 62,
+        "val_dice": 0.6417305189982723,
+        "best_epoch": 57,
+        "n_labelled": 428
+      },
+      {
+        "dice": 0.33938396326095266,
+        "iou": 0.23715537626335614,
+        "dice_fg": 0.33938396326095266,
+        "iou_fg": 0.23715537626335614,
+        "dice_dataset": 0.3856993786018572,
+        "iou_dataset": 0.23892661223656259,
+        "precision": 0.35138144259290205,
+        "recall": 0.42744624104047163,
+        "pixel_acc": 0.9356718986265121,
+        "n": 62,
+        "val_dice": 0.6218727682018529,
+        "best_epoch": 64,
+        "n_labelled": 428
+      },
+      {
+        "dice": 0.33926158818718716,
+        "iou": 0.23525931381524823,
+        "dice_fg": 0.33926158818718716,
+        "iou_fg": 0.23525931381524823,
+        "dice_dataset": 0.3977626502968833,
+        "iou_dataset": 0.24825451133738963,
+        "precision": 0.36503453288158505,
+        "recall": 0.4369374062346657,
+        "pixel_acc": 0.9374899095104586,
+        "n": 62,
+        "val_dice": 0.6310067362510073,
+        "best_epoch": 66,
+        "n_labelled": 428
+      }
+    ],
+    "config": {
+      "run_name": "gdcl-polyp-4gb-fitted/no-pretrain",
+      "out_dir": "runs",
+      "device": "cuda",
+      "data": {
+        "name": "polyp",
+        "root": "C:/Users/partho.ghose/Desktop/Cloude/polyp",
+        "image_size": 256,
+        "ssl_size": 96,
+        "gan_size": 128,
+        "num_classes": 1,
+        "image_dirname": "Original",
+        "mask_dirname": "GT",
+        "yolo_images_dirname": "images",
+        "yolo_labels_dirname": "labels",
+        "class_names": [
+          "polyp"
+        ],
+        "mask_threshold": 127,
+        "label_fraction": 1.0,
+        "label_seed": 0
+      },
+      "gan": {
+        "arch": "stylegan2",
+        "z_dim": 512,
+        "w_dim": 512,
+        "mapping_layers": 8,
+        "channel_base": 16384,
+        "channel_max": 256,
+        "joint_mask": true,
+        "batch_size": 8,
+        "lr": 0.002,
+        "beta1": 0.0,
+        "beta2": 0.99,
+        "total_kimg": 400,
+        "r1_gamma": 1.0,
+        "ema_kimg": 10.0,
+        "style_mixing_prob": 0.9,
+        "ada": true,
+        "ada_target": 0.6,
+        "ada_interval": 4,
+        "ada_kimg": 100.0,
+        "log_every_kimg": 20,
+        "snapshot_kimg": 50
+      },
+      "synth": {
+        "num_samples": 5000,
+        "truncation_psi": 0.8,
+        "batch_size": 32,
+        "curate": true,
+        "min_area": null,
+        "max_area": null,
+        "max_components": 2,
+        "min_component_area": 0.002,
+        "d_score_keep": 0.7,
+        "mask_threshold": 0.0
+      },
+      "ssl": {
+        "method": "none",
+        "backbone": "resnet18",
+        "epochs": 120,
+        "batch_size": 128,
+        "lr": 0.0003,
+        "weight_decay": 1e-06,
+        "proj_dim": 128,
+        "proj_hidden": 512,
+        "temperature": 0.5,
+        "byol_tau": 0.996,
+        "use_synthetic": true,
+        "dense_weight": 1.0,
+        "global_weight": 1.0,
+        "dense_temperature": 0.2,
+        "dense_points": 64,
+        "dense_dim": 64,
+        "dense_feature_stride": 8,
+        "boundary_negative_ratio": 0.5,
+        "dense_exclude_radius": 1.5,
+        "style_split_res": 64,
+        "style_split": null,
+        "style_pair_prob": 1.0,
+        "num_workers": 0,
+        "log_every": 20
+      },
+      "seg": {
+        "decoder_channels": [
+          256,
+          128,
+          64,
+          32,
+          16
+        ],
+        "epochs": 100,
+        "batch_size": 16,
+        "lr": 0.0001,
+        "encoder_lr_mult": 0.1,
+        "weight_decay": 0.0001,
+        "freeze_encoder": false,
+        "bce_weight": 0.5,
+        "dice_weight": 0.5,
+        "synthetic_supervision": 0.0,
+        "amp": true,
+        "num_workers": 0,
+        "early_stop_patience": 25,
+        "seeds": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "arm": "simclr+DA",
+    "tables": [
+      "II",
+      "III"
+    ],
+    "stats": {
+      "dice": {
+        "mean": 0.44909463474170125,
+        "std": 0.025739289425656186,
+        "n": 3
+      },
+      "iou": {
+        "mean": 0.35183056313411704,
+        "std": 0.017999627068718962,
+        "n": 3
+      },
+      "precision": {
+        "mean": 0.46090337279637866,
+        "std": 0.06479942974763067,
+        "n": 3
+      },
+      "recall": {
+        "mean": 0.5738004945270876,
+        "std": 0.02246768753280174,
+        "n": 3
+      },
+      "dice_dataset": {
+        "mean": 0.5085368118596357,
+        "std": 0.040605147694406304,
+        "n": 3
+      },
+      "val_dice": {
+        "mean": 0.6351020618785085,
+        "std": 0.010630508437559392,
+        "n": 3
+      }
+    },
+    "runs": [
+      {
+        "dice": 0.47220283921093353,
+        "iou": 0.36562164667970115,
+        "dice_fg": 0.47220283921093353,
+        "iou_fg": 0.36562164667970115,
+        "dice_dataset": 0.5492560103298895,
+        "iou_dataset": 0.3786029887016425,
+        "precision": 0.5404063319219902,
+        "recall": 0.5584003583932956,
+        "pixel_acc": 0.9566999866116431,
+        "n": 62,
+        "val_dice": 0.6374165151495603,
+        "best_epoch": 48,
+        "n_labelled": 428
+      },
+      {
+        "dice": 0.41318330165333944,
+        "iou": 0.32640573716310295,
+        "dice_fg": 0.41318330165333944,
+        "iou_fg": 0.32640573716310295,
+        "dice_dataset": 0.45311117227373804,
+        "iou_dataset": 0.2929177353616975,
+        "precision": 0.3816815402945543,
+        "recall": 0.5574314469080485,
+        "pixel_acc": 0.9364269625756049,
+        "n": 62,
+        "val_dice": 0.6468092840847955,
+        "best_epoch": 53,
+        "n_labelled": 428
+      },
+      {
+        "dice": 0.4618977633608307,
+        "iou": 0.36346430555954695,
+        "dice_fg": 0.4618977633608307,
+        "iou_fg": 0.36346430555954695,
+        "dice_dataset": 0.5232432529752797,
+        "iou_dataset": 0.3543191890131016,
+        "precision": 0.46062224617259145,
+        "recall": 0.6055696782799187,
+        "pixel_acc": 0.9478631788684476,
+        "n": 62,
+        "val_dice": 0.6210803864011698,
+        "best_epoch": 39,
+        "n_labelled": 428
+      }
+    ],
+    "config": {
+      "run_name": "gdcl-polyp-4gb-fitted/simclr+DA",
+      "out_dir": "runs",
+      "device": "cuda",
+      "data": {
+        "name": "polyp",
+        "root": "C:/Users/partho.ghose/Desktop/Cloude/polyp",
+        "image_size": 256,
+        "ssl_size": 96,
+        "gan_size": 128,
+        "num_classes": 1,
+        "image_dirname": "Original",
+        "mask_dirname": "GT",
+        "yolo_images_dirname": "images",
+        "yolo_labels_dirname": "labels",
+        "class_names": [
+          "polyp"
+        ],
+        "mask_threshold": 127,
+        "label_fraction": 1.0,
+        "label_seed": 0
+      },
+      "gan": {
+        "arch": "stylegan2",
+        "z_dim": 512,
+        "w_dim": 512,
+        "mapping_layers": 8,
+        "channel_base": 16384,
+        "channel_max": 256,
+        "joint_mask": true,
+        "batch_size": 8,
+        "lr": 0.002,
+        "beta1": 0.0,
+        "beta2": 0.99,
+        "total_kimg": 400,
+        "r1_gamma": 1.0,
+        "ema_kimg": 10.0,
+        "style_mixing_prob": 0.9,
+        "ada": true,
+        "ada_target": 0.6,
+        "ada_interval": 4,
+        "ada_kimg": 100.0,
+        "log_every_kimg": 20,
+        "snapshot_kimg": 50
+      },
+      "synth": {
+        "num_samples": 5000,
+        "truncation_psi": 0.8,
+        "batch_size": 32,
+        "curate": true,
+        "min_area": null,
+        "max_area": null,
+        "max_components": 2,
+        "min_component_area": 0.002,
+        "d_score_keep": 0.7,
+        "mask_threshold": 0.0
+      },
+      "ssl": {
+        "method": "simclr",
+        "backbone": "resnet18",
+        "epochs": 120,
+        "batch_size": 128,
+        "lr": 0.0003,
+        "weight_decay": 1e-06,
+        "proj_dim": 128,
+        "proj_hidden": 512,
+        "temperature": 0.5,
+        "byol_tau": 0.996,
+        "use_synthetic": true,
+        "dense_weight": 1.0,
+        "global_weight": 1.0,
+        "dense_temperature": 0.2,
+        "dense_points": 64,
+        "dense_dim": 64,
+        "dense_feature_stride": 8,
+        "boundary_negative_ratio": 0.5,
+        "dense_exclude_radius": 1.5,
+        "style_split_res": 64,
+        "style_split": null,
+        "style_pair_prob": 1.0,
+        "num_workers": 0,
+        "log_every": 20
+      },
+      "seg": {
+        "decoder_channels": [
+          256,
+          128,
+          64,
+          32,
+          16
+        ],
+        "epochs": 100,
+        "batch_size": 16,
+        "lr": 0.0001,
+        "encoder_lr_mult": 0.1,
+        "weight_decay": 0.0001,
+        "freeze_encoder": false,
+        "bce_weight": 0.5,
+        "dice_weight": 0.5,
+        "synthetic_supervision": 0.0,
+        "amp": true,
+        "num_workers": 0,
+        "early_stop_patience": 25,
+        "seeds": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "arm": "gdcl",
+    "tables": [
+      "III",
+      "III-abl"
+    ],
+    "stats": {
+      "dice": {
+        "mean": 0.43952779420313015,
+        "std": 0.04000764193097502,
+        "n": 3
+      },
+      "iou": {
+        "mean": 0.32863834198145697,
+        "std": 0.03794249388342194,
+        "n": 3
+      },
+      "precision": {
+        "mean": 0.41424238665918756,
+        "std": 0.05121369905535249,
+        "n": 3
+      },
+      "recall": {
+        "mean": 0.6176341890317044,
+        "std": 0.023112837225322813,
+        "n": 3
+      },
+      "dice_dataset": {
+        "mean": 0.4941025124865906,
+        "std": 0.03952370115495476,
+        "n": 3
+      },
+      "val_dice": {
+        "mean": 0.6793257025570956,
+        "std": 0.013253637511089381,
+        "n": 3
+      }
+    },
+    "runs": [
+      {
+        "dice": 0.40941552545046506,
+        "iou": 0.3034043695854,
+        "dice_fg": 0.40941552545046506,
+        "iou_fg": 0.3034043695854,
+        "dice_dataset": 0.485209603453038,
+        "iou_dataset": 0.3203146815290376,
+        "precision": 0.4142008128016543,
+        "recall": 0.5856028088016828,
+        "pixel_acc": 0.9412927935200353,
+        "n": 62,
+        "val_dice": 0.6791701626783716,
+        "best_epoch": 60,
+        "n_labelled": 428
+      },
+      {
+        "dice": 0.4131007323159018,
+        "iou": 0.3002445461706461,
+        "dice_fg": 0.4131007323159018,
+        "iou_fg": 0.3002445461706461,
+        "dice_dataset": 0.45075909824261406,
+        "iou_dataset": 0.2909548138907427,
+        "precision": 0.351539468658246,
+        "recall": 0.6280109184866082,
+        "pixel_acc": 0.9276942591513356,
+        "n": 62,
+        "val_dice": 0.6956352381558868,
+        "best_epoch": 55,
+        "n_labelled": 428
+      },
+      {
+        "dice": 0.4960671248430237,
+        "iou": 0.38226611018832485,
+        "dice_fg": 0.4960671248430237,
+        "iou_fg": 0.38226611018832485,
+        "dice_dataset": 0.5463388357641197,
+        "iou_dataset": 0.37583643919622955,
+        "precision": 0.4769868785176623,
+        "recall": 0.6392888398068224,
+        "pixel_acc": 0.9498404225995464,
+        "n": 62,
+        "val_dice": 0.6631717068370282,
+        "best_epoch": 42,
+        "n_labelled": 428
+      }
+    ],
+    "config": {
+      "run_name": "gdcl-polyp-4gb-fitted/gdcl",
+      "out_dir": "runs",
+      "device": "cuda",
+      "data": {
+        "name": "polyp",
+        "root": "C:/Users/partho.ghose/Desktop/Cloude/polyp",
+        "image_size": 256,
+        "ssl_size": 96,
+        "gan_size": 128,
+        "num_classes": 1,
+        "image_dirname": "Original",
+        "mask_dirname": "GT",
+        "yolo_images_dirname": "images",
+        "yolo_labels_dirname": "labels",
+        "class_names": [
+          "polyp"
+        ],
+        "mask_threshold": 127,
+        "label_fraction": 1.0,
+        "label_seed": 0
+      },
+      "gan": {
+        "arch": "stylegan2",
+        "z_dim": 512,
+        "w_dim": 512,
+        "mapping_layers": 8,
+        "channel_base": 16384,
+        "channel_max": 256,
+        "joint_mask": true,
+        "batch_size": 8,
+        "lr": 0.002,
+        "beta1": 0.0,
+        "beta2": 0.99,
+        "total_kimg": 400,
+        "r1_gamma": 1.0,
+        "ema_kimg": 10.0,
+        "style_mixing_prob": 0.9,
+        "ada": true,
+        "ada_target": 0.6,
+        "ada_interval": 4,
+        "ada_kimg": 100.0,
+        "log_every_kimg": 20,
+        "snapshot_kimg": 50
+      },
+      "synth": {
+        "num_samples": 5000,
+        "truncation_psi": 0.8,
+        "batch_size": 32,
+        "curate": true,
+        "min_area": null,
+        "max_area": null,
+        "max_components": 2,
+        "min_component_area": 0.002,
+        "d_score_keep": 0.7,
+        "mask_threshold": 0.0
+      },
+      "ssl": {
+        "method": "gdcl",
+        "backbone": "resnet18",
+        "epochs": 120,
+        "batch_size": 128,
+        "lr": 0.0003,
+        "weight_decay": 1e-06,
+        "proj_dim": 128,
+        "proj_hidden": 512,
+        "temperature": 0.5,
+        "byol_tau": 0.996,
+        "use_synthetic": true,
+        "dense_weight": 1.0,
+        "global_weight": 1.0,
+        "dense_temperature": 0.2,
+        "dense_points": 64,
+        "dense_dim": 64,
+        "dense_feature_stride": 8,
+        "boundary_negative_ratio": 0.5,
+        "dense_exclude_radius": 1.5,
+        "style_split_res": 64,
+        "style_split": null,
+        "style_pair_prob": 1.0,
+        "style_bank_size": 4000,
+        "num_workers": 0,
+        "log_every": 20
+      },
+      "seg": {
+        "decoder_channels": [
+          256,
+          128,
+          64,
+          32,
+          16
+        ],
+        "epochs": 100,
+        "batch_size": 16,
+        "lr": 0.0001,
+        "encoder_lr_mult": 0.1,
+        "weight_decay": 0.0001,
+        "freeze_encoder": false,
+        "bce_weight": 0.5,
+        "dice_weight": 0.5,
+        "synthetic_supervision": 0.0,
+        "amp": true,
+        "num_workers": 0,
+        "early_stop_patience": 25,
+        "seeds": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "arm": "gdcl-style-split-0",
+    "tables": [
+      "III-abl"
+    ],
+    "stats": {
+      "dice": {
+        "mean": 0.3939102353730071,
+        "std": 0.009039973274734952,
+        "n": 3
+      },
+      "iou": {
+        "mean": 0.30015169329111524,
+        "std": 0.008535886792161992,
+        "n": 3
+      },
+      "precision": {
+        "mean": 0.37571653763942225,
+        "std": 0.06555330190154782,
+        "n": 3
+      },
+      "recall": {
+        "mean": 0.5739359337669607,
+        "std": 0.04369527645597168,
+        "n": 3
+      },
+      "dice_dataset": {
+        "mean": 0.44732163869344216,
+        "std": 0.03983687011141657,
+        "n": 3
+      },
+      "val_dice": {
+        "mean": 0.64430972584114,
+        "std": 0.013523074986013005,
+        "n": 3
+      }
+    },
+    "runs": [
+      {
+        "dice": 0.4064286016522567,
+        "iou": 0.30908237827971125,
+        "dice_fg": 0.4064286016522567,
+        "iou_fg": 0.30908237827971125,
+        "dice_dataset": 0.47849618119579523,
+        "iou_dataset": 0.31448897812955223,
+        "precision": 0.41343411511293826,
+        "recall": 0.5678602683782881,
+        "pixel_acc": 0.9415199525894657,
+        "n": 62,
+        "val_dice": 0.6618432509371017,
+        "best_epoch": 57,
+        "n_labelled": 428
+      },
+      {
+        "dice": 0.38540393085575403,
+        "iou": 0.30272014026045335,
+        "dice_fg": 0.38540393085575403,
+        "iou_fg": 0.30272014026045335,
+        "dice_dataset": 0.47237394489131823,
+        "iou_dataset": 0.3092209270140223,
+        "precision": 0.4301986743634204,
+        "recall": 0.5237174945826785,
+        "pixel_acc": 0.9447255288400958,
+        "n": 62,
+        "val_dice": 0.6289291928936097,
+        "best_epoch": 43,
+        "n_labelled": 428
+      },
+      {
+        "dice": 0.38989817361101076,
+        "iou": 0.2886525613331812,
+        "dice_fg": 0.38989817361101076,
+        "iou_fg": 0.2886525613331812,
+        "dice_dataset": 0.39109478999321295,
+        "iou_dataset": 0.24308131241099373,
+        "precision": 0.28351682344190804,
+        "recall": 0.6302300383399159,
+        "pixel_acc": 0.9072841521232359,
+        "n": 62,
+        "val_dice": 0.6421567336927085,
+        "best_epoch": 36,
+        "n_labelled": 428
+      }
+    ],
+    "config": {
+      "run_name": "gdcl-polyp-4gb-fitted/gdcl-style-split-0",
+      "out_dir": "runs",
+      "device": "cuda",
+      "data": {
+        "name": "polyp",
+        "root": "C:/Users/partho.ghose/Desktop/Cloude/polyp",
+        "image_size": 256,
+        "ssl_size": 96,
+        "gan_size": 128,
+        "num_classes": 1,
+        "image_dirname": "Original",
+        "mask_dirname": "GT",
+        "yolo_images_dirname": "images",
+        "yolo_labels_dirname": "labels",
+        "class_names": [
+          "polyp"
+        ],
+        "mask_threshold": 127,
+        "label_fraction": 1.0,
+        "label_seed": 0
+      },
+      "gan": {
+        "arch": "stylegan2",
+        "z_dim": 512,
+        "w_dim": 512,
+        "mapping_layers": 8,
+        "channel_base": 16384,
+        "channel_max": 256,
+        "joint_mask": true,
+        "batch_size": 8,
+        "lr": 0.002,
+        "beta1": 0.0,
+        "beta2": 0.99,
+        "total_kimg": 400,
+        "r1_gamma": 1.0,
+        "ema_kimg": 10.0,
+        "style_mixing_prob": 0.9,
+        "ada": true,
+        "ada_target": 0.6,
+        "ada_interval": 4,
+        "ada_kimg": 100.0,
+        "log_every_kimg": 20,
+        "snapshot_kimg": 50
+      },
+      "synth": {
+        "num_samples": 5000,
+        "truncation_psi": 0.8,
+        "batch_size": 32,
+        "curate": true,
+        "min_area": null,
+        "max_area": null,
+        "max_components": 2,
+        "min_component_area": 0.002,
+        "d_score_keep": 0.7,
+        "mask_threshold": 0.0
+      },
+      "ssl": {
+        "method": "gdcl",
+        "backbone": "resnet18",
+        "epochs": 120,
+        "batch_size": 128,
+        "lr": 0.0003,
+        "weight_decay": 1e-06,
+        "proj_dim": 128,
+        "proj_hidden": 512,
+        "temperature": 0.5,
+        "byol_tau": 0.996,
+        "use_synthetic": true,
+        "dense_weight": 1.0,
+        "global_weight": 1.0,
+        "dense_temperature": 0.2,
+        "dense_points": 64,
+        "dense_dim": 64,
+        "dense_feature_stride": 8,
+        "boundary_negative_ratio": 0.5,
+        "dense_exclude_radius": 1.5,
+        "style_split_res": 64,
+        "style_split": 0,
+        "style_pair_prob": 1.0,
+        "style_bank_size": 4000,
+        "num_workers": 0,
+        "log_every": 20
+      },
+      "seg": {
+        "decoder_channels": [
+          256,
+          128,
+          64,
+          32,
+          16
+        ],
+        "epochs": 100,
+        "batch_size": 16,
+        "lr": 0.0001,
+        "encoder_lr_mult": 0.1,
+        "weight_decay": 0.0001,
+        "freeze_encoder": false,
+        "bce_weight": 0.5,
+        "dice_weight": 0.5,
+        "synthetic_supervision": 0.0,
+        "amp": true,
+        "num_workers": 0,
+        "early_stop_patience": 25,
+        "seeds": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  }
+]

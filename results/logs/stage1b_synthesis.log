@@ -1,0 +1,10 @@
+﻿### 03_synth started 2026-08-21T11:19:24.4943436-05:00
+### command: python -m gdcl.engine.synthesize --config configs\polyp_4gb_fitted.yaml --gan runs\gdcl-polyp-4gb-fitted\gan\gan.pt
+C:\Users\partho.ghose\Desktop\Cloude\gan-ssl-medseg\.venv\lib\site-packages\torch\_utils.py:88: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  untyped_storage = torch.UntypedStorage(self.size(), device=device)
+[11:19:44] real mask area: mean=0.0925 p01=0.0075 p99=0.3063 -> keep [0.0038, 0.4595]
+[11:21:50] D-score filter: keep 3500/5000 (threshold 1.511)
+[11:21:56] drew 5152, kept 3500 (67.9%) -> runs\gdcl-polyp-4gb-fitted\synth\bank.npz
+[11:21:56] reject reasons: ok=5000, area_low=144
+[11:21:57] kept mask: foreground=0.0667 class values=[0, 1]
+### 03_synth exited 0 at 2026-08-21T11:21:58.1888155-05:00

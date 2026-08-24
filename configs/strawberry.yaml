@@ -1,0 +1,99 @@
+run_name: gdcl-strawberry
+out_dir: runs
+device: cuda
+
+data:
+  name: strawberry
+  root: data/Strawberry       # train/valid/test with images/ and labels/
+  image_size: 256
+  ssl_size: 96
+  gan_size: 128
+  # 2 classes (ripe, unripe) + background.  Set to 1 for a ripeness-agnostic
+  # binary "strawberry vs background" mask.
+  num_classes: 3
+  yolo_images_dirname: images
+  yolo_labels_dirname: labels
+  class_names: [ripe, unripe]
+  label_fraction: 1.0
+  label_seed: 0
+
+gan:
+  arch: stylegan2
+  z_dim: 512
+  w_dim: 512
+  mapping_layers: 8
+  channel_base: 16384
+  channel_max: 256
+  joint_mask: true
+  batch_size: 16
+  lr: 0.002
+  beta1: 0.0
+  beta2: 0.99
+  # only 138 training images here, so ADA matters even more and the run is
+  # shorter before the discriminator memorises the set
+  total_kimg: 500
+  r1_gamma: 2.0
+  ema_kimg: 10.0
+  style_mixing_prob: 0.9
+  ada: true
+  ada_target: 0.6
+  ada_interval: 4
+  ada_kimg: 50.0
+  log_every_kimg: 20
+  snapshot_kimg: 100
+
+synth:
+  num_samples: 3000
+  truncation_psi: 0.8
+  batch_size: 32
+  curate: true
+  min_area: null
+  max_area: null
+  max_components: 6           # several berries per frame is normal
+  min_component_area: 0.001
+  d_score_keep: 0.7
+  mask_threshold: 0.0
+
+ssl:
+  method: gdcl
+  backbone: resnet18
+  epochs: 200
+  batch_size: 128
+  lr: 0.0003
+  weight_decay: 1.0e-6
+  proj_dim: 128
+  proj_hidden: 512
+  temperature: 0.5
+  byol_tau: 0.996
+  use_synthetic: true
+  dense_weight: 1.0
+  global_weight: 1.0
+  dense_temperature: 0.2
+  dense_points: 64
+  dense_dim: 64
+  dense_feature_stride: 8
+  boundary_negative_ratio: 0.5
+  dense_exclude_radius: 1.5
+  style_split_res: 64
+  style_split: null
+  style_pair_prob: 1.0
+  # precomputed style-pair bank; 0 generates on the fly (~8x slower)
+  style_bank_size: 4000
+  num_workers: 4
+  log_every: 20
+
+seg:
+  decoder_channels: [256, 128, 64, 32, 16]
+  epochs: 120
+  batch_size: 8
+  lr: 0.0001
+  encoder_lr_mult: 0.1
+  weight_decay: 0.0001
+  freeze_encoder: false
+  bce_weight: 0.5
+  dice_weight: 0.5
+  synthetic_supervision: 0.0
+  amp: true
+  num_workers: 4
+  early_stop_patience: 30
+  seeds: [0, 1, 2, 3, 4]

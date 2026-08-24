@@ -1,0 +1,10 @@
+# Core. Install torch/torchvision matching your CUDA build first:
+#   https://pytorch.org/get-started/locally/
+torch>=2.0
+torchvision>=0.15
+numpy>=1.23
+Pillow>=9.0
+PyYAML>=6.0
+
+# Optional, only for the plotting helper in the notebook
+matplotlib>=3.6

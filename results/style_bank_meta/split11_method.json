@@ -1,0 +1,10 @@
+{
+  "size": 4000,
+  "resolution": 128,
+  "style_split": 11,
+  "truncation_psi": 0.8,
+  "num_ws": 17,
+  "mean_view_diff": 0.06169,
+  "mask_foreground": 0.05745,
+  "built_seconds": 110.2
+}

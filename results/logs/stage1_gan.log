@@ -1,0 +1,26 @@
+﻿### 02_gan started 2026-08-20T19:32:28.9190660-05:00
+### command: python -m gdcl.engine.train_gan --config configs\polyp_4gb_fitted.yaml
+C:\Users\partho.ghose\Desktop\Cloude\gan-ssl-medseg\.venv\lib\site-packages\torch\nn\modules\module.py:1326: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+[19:32:33] 428 real images | 4ch @ 128px | num_ws=17 | device=cuda
+[20:20:29] kimg    20.0/400 | d 0.002 | g 6.985 | r1 0.000 | ada_p 0.070 | rt +1.000 | 47.9 min
+[21:08:10] kimg    40.0/400 | d 1.688 | g 1.978 | r1 0.000 | ada_p 0.138 | rt +1.000 | 95.6 min
+[21:55:15] kimg    60.0/400 | d 0.004 | g 5.844 | r1 0.000 | ada_p 0.211 | rt +1.000 | 142.7 min
+[22:42:25] kimg    80.0/400 | d 0.001 | g 9.979 | r1 0.000 | ada_p 0.287 | rt +1.000 | 189.9 min
+[23:30:03] kimg   100.0/400 | d 0.003 | g 9.083 | r1 0.000 | ada_p 0.365 | rt +1.000 | 237.5 min
+[00:17:31] kimg   120.0/400 | d 0.003 | g 6.978 | r1 0.000 | ada_p 0.443 | rt +1.000 | 285.0 min
+[01:04:59] kimg   140.0/400 | d 0.001 | g 9.023 | r1 0.000 | ada_p 0.522 | rt +1.000 | 332.4 min
+[01:52:30] kimg   160.0/400 | d 0.002 | g 8.020 | r1 0.000 | ada_p 0.601 | rt +1.000 | 379.9 min
+[02:40:06] kimg   180.0/400 | d 0.004 | g 11.144 | r1 0.000 | ada_p 0.680 | rt +1.000 | 427.5 min
+[03:27:36] kimg   200.0/400 | d 0.001 | g 12.962 | r1 0.000 | ada_p 0.758 | rt +1.000 | 475.1 min
+[04:15:25] kimg   220.0/400 | d 0.002 | g 7.082 | r1 0.000 | ada_p 0.835 | rt +1.000 | 522.9 min
+[05:02:53] kimg   240.0/400 | d 0.010 | g 9.274 | r1 0.000 | ada_p 0.913 | rt +1.000 | 570.3 min
+[05:50:06] kimg   260.0/400 | d 0.000 | g 9.594 | r1 0.000 | ada_p 0.992 | rt +1.000 | 617.5 min
+[06:36:58] kimg   280.0/400 | d 0.002 | g 7.177 | r1 0.000 | ada_p 1.000 | rt +1.000 | 664.4 min
+[07:23:43] kimg   300.0/400 | d 0.627 | g 1.550 | r1 0.000 | ada_p 0.998 | rt +0.750 | 711.2 min
+[08:10:26] kimg   320.1/400 | d 1.064 | g 1.381 | r1 0.000 | ada_p 0.996 | rt +0.500 | 757.9 min
+[08:57:30] kimg   340.1/400 | d 1.015 | g 1.769 | r1 0.000 | ada_p 0.984 | rt +0.250 | 805.0 min
+[09:44:19] kimg   360.1/400 | d 0.817 | g 0.834 | r1 0.327 | ada_p 0.975 | rt +0.750 | 851.8 min
+[10:31:38] kimg   380.1/400 | d 1.401 | g 0.988 | r1 0.000 | ada_p 0.962 | rt +0.250 | 899.1 min
+[11:19:23] done in 946.8 min -> runs\gdcl-polyp-4gb-fitted\gan\gan.pt
+### 02_gan exited 0 at 2026-08-21T11:19:24.4843427-05:00
